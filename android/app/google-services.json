@@ -1,0 +1,98 @@
+{
+  "project_info": {
+    "project_number": "149103065370",
+    "project_id": "journal-app-s6a2sm",
+    "storage_bucket": "journal-app-s6a2sm.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:149103065370:android:7afcf4c52625913f9554a3",
+        "android_client_info": {
+          "package_name": "com.dyci.exploredyci"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "149103065370-ut3eqrlbdrhmj2cko5oa6r489ajiv3rv.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.dyci.exploredyci",
+            "certificate_hash": "9bbb3186b2189ef16d8f272bdab59362c395cbb4"
+          }
+        },
+        {
+          "client_id": "149103065370-100c03ng6nc5njdlcuobe8ko6h5ktqns.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCZfLCHxIr6MdW4O-9b1TW7RXYt4e1vrto"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "149103065370-100c03ng6nc5njdlcuobe8ko6h5ktqns.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "149103065370-lvtkr5mdvdrev1aui74nhemme21g11nf.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.dyci.exploredyci"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:149103065370:android:acc2f453e8e1adcf9554a3",
+        "android_client_info": {
+          "package_name": "com.mycompany.journalapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "149103065370-seho8cpcn2kgqk4ooeubohmdh7r6k1tq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mycompany.journalapp",
+            "certificate_hash": "9bbb3186b2189ef16d8f272bdab59362c395cbb4"
+          }
+        },
+        {
+          "client_id": "149103065370-100c03ng6nc5njdlcuobe8ko6h5ktqns.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCZfLCHxIr6MdW4O-9b1TW7RXYt4e1vrto"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "149103065370-100c03ng6nc5njdlcuobe8ko6h5ktqns.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "149103065370-lvtkr5mdvdrev1aui74nhemme21g11nf.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.dyci.exploredyci"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
