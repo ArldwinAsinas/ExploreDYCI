@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'serialization_util.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '../../flutter_flow/flutter_flow_util.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
@@ -117,11 +118,20 @@ final parametersBuilderMap =
   'Login': ParameterData.none(),
   'Home': ParameterData.none(),
   'SignUp': ParameterData.none(),
-  'ForgotPassword': ParameterData.none(),
-  'Tour': ParameterData.none(),
-  'Settings': ParameterData.none(),
+  'ForgotPassword': (data) async => ParameterData(
+        allParams: {
+          'linkStatus': getParameter<bool>(data, 'linkStatus'),
+        },
+      ),
+  'Tour': (data) async => ParameterData(
+        allParams: {
+          'switchmode': getParameter<bool>(data, 'switchmode'),
+        },
+      ),
+  'Profile': ParameterData.none(),
   'InformationCenter': ParameterData.none(),
   'ReportProblem': ParameterData.none(),
+  'AdminHome': ParameterData.none(),
 };
 
 Map<String, dynamic> getInitialParameterData(Map<String, dynamic> data) {

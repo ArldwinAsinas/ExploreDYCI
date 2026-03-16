@@ -9,15 +9,11 @@ class InformationCenterModel extends FlutterFlowModel<InformationCenterWidget> {
   ///  State fields for stateful widgets in this page.
 
   // State field(s) for Column widget.
-  ScrollController? columnController;
+  ScrollController? columnController1;
   // State field(s) for Row widget.
-  ScrollController? rowController1;
-  // State field(s) for Row widget.
-  ScrollController? rowController2;
-  // State field(s) for Row widget.
-  ScrollController? rowController3;
-  // State field(s) for Row widget.
-  ScrollController? rowController4;
+  ScrollController? rowController;
+  // State field(s) for Column widget.
+  ScrollController? columnController2;
   // Model for sidenav component.
   late SidenavModel sidenavModel;
   // Model for confirmation component.
@@ -25,22 +21,18 @@ class InformationCenterModel extends FlutterFlowModel<InformationCenterWidget> {
 
   @override
   void initState(BuildContext context) {
-    columnController = ScrollController();
-    rowController1 = ScrollController();
-    rowController2 = ScrollController();
-    rowController3 = ScrollController();
-    rowController4 = ScrollController();
+    columnController1 = ScrollController();
+    rowController = ScrollController();
+    columnController2 = ScrollController();
     sidenavModel = createModel(context, () => SidenavModel());
     confirmationModel = createModel(context, () => ConfirmationModel());
   }
 
   @override
   void dispose() {
-    columnController?.dispose();
-    rowController1?.dispose();
-    rowController2?.dispose();
-    rowController3?.dispose();
-    rowController4?.dispose();
+    columnController1?.dispose();
+    rowController?.dispose();
+    columnController2?.dispose();
     sidenavModel.dispose();
     confirmationModel.dispose();
   }

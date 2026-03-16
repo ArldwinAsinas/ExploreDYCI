@@ -8,22 +8,6 @@ class SignUpModel extends FlutterFlowModel<SignUpWidget> {
   ///  State fields for stateful widgets in this page.
 
   final formKey = GlobalKey<FormState>();
-  // State field(s) for fldUsername widget.
-  FocusNode? fldUsernameFocusNode;
-  TextEditingController? fldUsernameTextController;
-  String? Function(BuildContext, String?)? fldUsernameTextControllerValidator;
-  String? _fldUsernameTextControllerValidator(
-      BuildContext context, String? val) {
-    if (val == null || val.isEmpty) {
-      return 'Username is required';
-    }
-
-    if (!RegExp(kTextValidatorUsernameRegex).hasMatch(val)) {
-      return 'Must start with a letter and can only contain letters, digits and - or _.';
-    }
-    return null;
-  }
-
   // State field(s) for fldEmail widget.
   FocusNode? fldEmailFocusNode;
   TextEditingController? fldEmailTextController;
@@ -34,7 +18,7 @@ class SignUpModel extends FlutterFlowModel<SignUpWidget> {
     }
 
     if (!RegExp(kTextValidatorEmailRegex).hasMatch(val)) {
-      return 'Has to be a valid email address.';
+      return 'Invalid Email Format';
     }
     return null;
   }
@@ -48,6 +32,13 @@ class SignUpModel extends FlutterFlowModel<SignUpWidget> {
       BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
       return 'Password is required';
+    }
+
+    if (val.length < 6) {
+      return 'Error, Minimum password characters is 6';
+    }
+    if (val.length > 12) {
+      return 'Error, Max password characters is 12';
     }
 
     return null;
@@ -73,7 +64,6 @@ class SignUpModel extends FlutterFlowModel<SignUpWidget> {
 
   @override
   void initState(BuildContext context) {
-    fldUsernameTextControllerValidator = _fldUsernameTextControllerValidator;
     fldEmailTextControllerValidator = _fldEmailTextControllerValidator;
     fldPasswordVisibility = false;
     fldPasswordTextControllerValidator = _fldPasswordTextControllerValidator;
@@ -85,9 +75,6 @@ class SignUpModel extends FlutterFlowModel<SignUpWidget> {
 
   @override
   void dispose() {
-    fldUsernameFocusNode?.dispose();
-    fldUsernameTextController?.dispose();
-
     fldEmailFocusNode?.dispose();
     fldEmailTextController?.dispose();
 

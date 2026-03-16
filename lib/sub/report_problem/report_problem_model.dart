@@ -9,17 +9,18 @@ class ReportProblemModel extends FlutterFlowModel<ReportProblemWidget> {
   final formKey = GlobalKey<FormState>();
   // State field(s) for Column widget.
   ScrollController? columnController;
-  // State field(s) for DropDown widget.
-  String? dropDownValue;
-  FormFieldController<String>? dropDownValueController;
-  // State field(s) for TextField widget.
-  FocusNode? textFieldFocusNode1;
-  TextEditingController? textController1;
-  String? Function(BuildContext, String?)? textController1Validator;
-  // State field(s) for TextField widget.
-  FocusNode? textFieldFocusNode2;
-  TextEditingController? textController2;
-  String? Function(BuildContext, String?)? textController2Validator;
+  // State field(s) for dropboxProblemType widget.
+  String? dropboxProblemTypeValue;
+  FormFieldController<String>? dropboxProblemTypeValueController;
+  // State field(s) for txtProblemDescription widget.
+  FocusNode? txtProblemDescriptionFocusNode;
+  TextEditingController? txtProblemDescriptionTextController;
+  String? Function(BuildContext, String?)?
+      txtProblemDescriptionTextControllerValidator;
+  // State field(s) for txtEmail widget.
+  FocusNode? txtEmailFocusNode;
+  TextEditingController? txtEmailTextController;
+  String? Function(BuildContext, String?)? txtEmailTextControllerValidator;
 
   @override
   void initState(BuildContext context) {
@@ -29,10 +30,10 @@ class ReportProblemModel extends FlutterFlowModel<ReportProblemWidget> {
   @override
   void dispose() {
     columnController?.dispose();
-    textFieldFocusNode1?.dispose();
-    textController1?.dispose();
+    txtProblemDescriptionFocusNode?.dispose();
+    txtProblemDescriptionTextController?.dispose();
 
-    textFieldFocusNode2?.dispose();
-    textController2?.dispose();
+    txtEmailFocusNode?.dispose();
+    txtEmailTextController?.dispose();
   }
 }

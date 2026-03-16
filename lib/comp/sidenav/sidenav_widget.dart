@@ -1,11 +1,13 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import '/index.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'sidenav_model.dart';
 export 'sidenav_model.dart';
 
@@ -83,7 +85,7 @@ class _SidenavWidgetState extends State<SidenavWidget> {
           width: 270.0,
           height: double.infinity,
           decoration: BoxDecoration(
-            color: FlutterFlowTheme.of(context).primaryBackground,
+            color: FlutterFlowTheme.of(context).sidebarBG1,
             borderRadius: BorderRadius.circular(0.0),
             border: Border.all(
               color: FlutterFlowTheme.of(context).alternate,
@@ -91,7 +93,7 @@ class _SidenavWidgetState extends State<SidenavWidget> {
             ),
           ),
           child: Padding(
-            padding: EdgeInsetsDirectional.fromSTEB(0.0, 24.0, 0.0, 16.0),
+            padding: EdgeInsetsDirectional.fromSTEB(10.0, 55.0, 5.0, 20.0),
             child: Column(
               mainAxisSize: MainAxisSize.max,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -111,13 +113,28 @@ class _SidenavWidgetState extends State<SidenavWidget> {
                     child: Row(
                       mainAxisSize: MainAxisSize.max,
                       children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(8.0),
-                          child: Image.asset(
-                            'assets/images/dyci-logo.png',
-                            width: 40.0,
-                            height: 40.0,
-                            fit: BoxFit.cover,
+                        Container(
+                          decoration: BoxDecoration(
+                            boxShadow: [
+                              BoxShadow(
+                                blurRadius: 5.0,
+                                color: FlutterFlowTheme.of(context).shadow1,
+                                offset: Offset(
+                                  2.0,
+                                  2.0,
+                                ),
+                              )
+                            ],
+                            borderRadius: BorderRadius.circular(24.0),
+                          ),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(24.0),
+                            child: Image.asset(
+                              'assets/images/dyci-logo.png',
+                              width: 50.0,
+                              height: 50.0,
+                              fit: BoxFit.cover,
+                            ),
                           ),
                         ),
                         Padding(
@@ -128,9 +145,18 @@ class _SidenavWidgetState extends State<SidenavWidget> {
                             style: FlutterFlowTheme.of(context)
                                 .headlineMedium
                                 .override(
-                                  fontFamily: 'SF Pro Display',
-                                  letterSpacing: 0.0,
-                                ),
+                              fontFamily: 'SF Pro Display',
+                              color: FlutterFlowTheme.of(context).sidenavText1,
+                              letterSpacing: 0.0,
+                              fontWeight: FontWeight.bold,
+                              shadows: [
+                                Shadow(
+                                  color: FlutterFlowTheme.of(context).shadow1,
+                                  offset: Offset(2.25, 2.25),
+                                  blurRadius: 1.0,
+                                )
+                              ],
+                            ),
                           ),
                         ),
                       ],
@@ -210,10 +236,13 @@ class _SidenavWidgetState extends State<SidenavWidget> {
                                 builder: (context) => Text(
                                   currentUserDisplayName,
                                   style: FlutterFlowTheme.of(context)
-                                      .bodyLarge
+                                      .titleLarge
                                       .override(
-                                        fontFamily: 'SF Pro Text',
+                                        fontFamily: 'SF Pro Display',
+                                        color: FlutterFlowTheme.of(context)
+                                            .sidenavText1,
                                         letterSpacing: 0.0,
+                                        fontWeight: FontWeight.bold,
                                       ),
                                 ),
                               ),
@@ -245,10 +274,13 @@ class _SidenavWidgetState extends State<SidenavWidget> {
                                     currentUserEmail,
                                     maxLines: 2,
                                     style: FlutterFlowTheme.of(context)
-                                        .labelMedium
+                                        .labelLarge
                                         .override(
                                           fontFamily: 'SF Pro Text',
+                                          color: FlutterFlowTheme.of(context)
+                                              .sidenavText1,
                                           letterSpacing: 0.0,
+                                          fontWeight: FontWeight.w500,
                                         ),
                                     overflow: TextOverflow.visible,
                                   ),
@@ -264,7 +296,7 @@ class _SidenavWidgetState extends State<SidenavWidget> {
                 Divider(
                   height: 12.0,
                   thickness: 2.0,
-                  color: FlutterFlowTheme.of(context).alternate,
+                  color: FlutterFlowTheme.of(context).sidenavIcon1,
                 ),
                 Expanded(
                   child: Column(
@@ -272,650 +304,319 @@ class _SidenavWidgetState extends State<SidenavWidget> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Padding(
-                        padding: EdgeInsetsDirectional.fromSTEB(
-                            16.0, 12.0, 0.0, 0.0),
+                        padding:
+                            EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 0.0, 0.0),
                         child: Text(
                           'Platform Navigation',
-                          style:
-                              FlutterFlowTheme.of(context).labelMedium.override(
-                                    fontFamily: 'SF Pro Text',
-                                    letterSpacing: 0.0,
-                                  ),
+                          style: FlutterFlowTheme.of(context)
+                              .labelMedium
+                              .override(
+                                fontFamily: 'SF Pro Text',
+                                color:
+                                    FlutterFlowTheme.of(context).sidenavText1,
+                                fontSize: 20.0,
+                                letterSpacing: 0.0,
+                                fontWeight: FontWeight.bold,
+                              ),
                         ),
                       ),
-                      MouseRegion(
-                        opaque: false,
-                        cursor: SystemMouseCursors.click ?? MouseCursor.defer,
-                        child: Padding(
-                          padding: EdgeInsetsDirectional.fromSTEB(
-                              12.0, 0.0, 12.0, 0.0),
-                          child: InkWell(
-                            splashColor: Colors.transparent,
-                            focusColor: Colors.transparent,
-                            hoverColor: Colors.transparent,
-                            highlightColor: Colors.transparent,
-                            onTap: () async {
-                              context.goNamed(
-                                HomeWidget.routeName,
-                                extra: <String, dynamic>{
-                                  '__transition_info__': TransitionInfo(
-                                    hasTransition: true,
-                                    transitionType: PageTransitionType.fade,
-                                  ),
-                                },
-                              );
-                            },
-                            child: AnimatedContainer(
-                              duration: Duration(milliseconds: 200),
-                              curve: Curves.easeInOut,
-                              width: double.infinity,
-                              height: 44.0,
-                              decoration: BoxDecoration(
-                                color: () {
-                                  if (_model.mouseRegionHovered1) {
-                                    return FlutterFlowTheme.of(context)
-                                        .alternate;
-                                  } else if (widget.navSelected == 1) {
-                                    return FlutterFlowTheme.of(context)
-                                        .secondary;
-                                  } else {
-                                    return FlutterFlowTheme.of(context)
-                                        .primaryBackground;
-                                  }
-                                }(),
-                                borderRadius: BorderRadius.circular(12.0),
-                                shape: BoxShape.rectangle,
-                              ),
-                              child: Padding(
-                                padding: EdgeInsetsDirectional.fromSTEB(
-                                    8.0, 0.0, 8.0, 0.0),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.max,
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Icon(
-                                      Icons.home_rounded,
-                                      color: () {
-                                        if (_model.mouseRegionHovered1) {
-                                          return FlutterFlowTheme.of(context)
-                                              .primaryText;
-                                        } else if (widget.navSelected == 1) {
-                                          return FlutterFlowTheme.of(context)
-                                              .primary;
-                                        } else {
-                                          return FlutterFlowTheme.of(context)
-                                              .primaryText;
-                                        }
-                                      }(),
-                                      size: 24.0,
-                                    ),
-                                    Expanded(
-                                      child: Padding(
-                                        padding: EdgeInsetsDirectional.fromSTEB(
-                                            12.0, 0.0, 0.0, 0.0),
-                                        child: Text(
-                                          'Home',
-                                          style: FlutterFlowTheme.of(context)
-                                              .bodyMedium
-                                              .override(
-                                                fontFamily: 'SF Pro Text',
-                                                color: () {
-                                                  if (_model
-                                                      .mouseRegionHovered1) {
-                                                    return FlutterFlowTheme.of(
-                                                            context)
-                                                        .primaryText;
-                                                  } else if (widget
-                                                          .navSelected ==
-                                                      1) {
-                                                    return Color(0xFFF5F5F7);
-                                                  } else {
-                                                    return FlutterFlowTheme.of(
-                                                            context)
-                                                        .primaryText;
-                                                  }
-                                                }(),
-                                                letterSpacing: 0.0,
-                                              ),
-                                        ),
+                      Divider(
+                        height: 12.0,
+                        thickness: 2.0,
+                        color: FlutterFlowTheme.of(context).sidenavIcon1,
+                      ),
+                      Padding(
+                        padding:
+                            EdgeInsetsDirectional.fromSTEB(0.0, 5.0, 0.0, 0.0),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.max,
+                          children: [
+                            Padding(
+                              padding: EdgeInsetsDirectional.fromSTEB(
+                                  20.0, 0.0, 20.0, 0.0),
+                              child: FFButtonWidget(
+                                onPressed: () async {
+                                  context.pushNamed(
+                                    HomeWidget.routeName,
+                                    extra: <String, dynamic>{
+                                      '__transition_info__': TransitionInfo(
+                                        hasTransition: true,
+                                        transitionType: PageTransitionType.fade,
+                                        duration: Duration(milliseconds: 3000),
                                       ),
-                                    ),
-                                  ],
+                                    },
+                                  );
+                                },
+                                text: 'Home',
+                                icon: Icon(
+                                  Icons.home,
+                                  size: 30.0,
+                                ),
+                                options: FFButtonOptions(
+                                  width: double.infinity,
+                                  height: 40.0,
+                                  padding: EdgeInsetsDirectional.fromSTEB(
+                                      16.0, 0.0, 16.0, 0.0),
+                                  iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                      0.0, 0.0, 0.0, 0.0),
+                                  iconColor:
+                                      FlutterFlowTheme.of(context).sidenavIcon1,
+                                  color: Colors.transparent,
+                                  textStyle: FlutterFlowTheme.of(context)
+                                      .titleLarge
+                                      .override(
+                                        fontFamily: 'SF Pro Display',
+                                        color: FlutterFlowTheme.of(context)
+                                            .sidenavText1,
+                                        fontSize: 20.0,
+                                        letterSpacing: 0.0,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                  elevation: 0.0,
+                                  borderSide: BorderSide(
+                                    color: FlutterFlowTheme.of(context)
+                                        .sidenavIcon1,
+                                  ),
+                                  borderRadius: BorderRadius.circular(8.0),
+                                  hoverColor:
+                                      FlutterFlowTheme.of(context).sideBaralt1,
+                                  hoverBorderSide: BorderSide(
+                                    color: FlutterFlowTheme.of(context)
+                                        .sidebaralt2,
+                                  ),
+                                  hoverTextColor:
+                                      FlutterFlowTheme.of(context).sidebaralt2,
                                 ),
                               ),
                             ),
-                          ),
-                        ),
-                        onEnter: ((event) async {
-                          safeSetState(() => _model.mouseRegionHovered1 = true);
-                        }),
-                        onExit: ((event) async {
-                          safeSetState(
-                              () => _model.mouseRegionHovered1 = false);
-                        }),
-                      ),
-                      MouseRegion(
-                        opaque: false,
-                        cursor: SystemMouseCursors.click ?? MouseCursor.defer,
-                        child: Padding(
-                          padding: EdgeInsetsDirectional.fromSTEB(
-                              12.0, 0.0, 12.0, 0.0),
-                          child: InkWell(
-                            splashColor: Colors.transparent,
-                            focusColor: Colors.transparent,
-                            hoverColor: Colors.transparent,
-                            highlightColor: Colors.transparent,
-                            onTap: () async {
-                              context.goNamed(
-                                TourWidget.routeName,
-                                extra: <String, dynamic>{
-                                  '__transition_info__': TransitionInfo(
-                                    hasTransition: true,
-                                    transitionType: PageTransitionType.fade,
-                                  ),
-                                },
-                              );
-                            },
-                            child: AnimatedContainer(
-                              duration: Duration(milliseconds: 200),
-                              curve: Curves.easeInOut,
-                              width: double.infinity,
-                              height: 44.0,
-                              decoration: BoxDecoration(
-                                color: () {
-                                  if (_model.mouseRegionHovered2) {
-                                    return FlutterFlowTheme.of(context)
-                                        .alternate;
-                                  } else if (widget.navSelected == 2) {
-                                    return FlutterFlowTheme.of(context)
-                                        .secondary;
-                                  } else {
-                                    return FlutterFlowTheme.of(context)
-                                        .primaryBackground;
-                                  }
-                                }(),
-                                borderRadius: BorderRadius.circular(12.0),
-                                shape: BoxShape.rectangle,
-                              ),
-                              child: Padding(
-                                padding: EdgeInsetsDirectional.fromSTEB(
-                                    8.0, 0.0, 8.0, 0.0),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.max,
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Icon(
-                                      Icons.map_rounded,
-                                      color: () {
-                                        if (_model.mouseRegionHovered2) {
-                                          return FlutterFlowTheme.of(context)
-                                              .primaryText;
-                                        } else if (widget.navSelected == 2) {
-                                          return FlutterFlowTheme.of(context)
-                                              .primary;
-                                        } else {
-                                          return FlutterFlowTheme.of(context)
-                                              .primaryText;
-                                        }
-                                      }(),
-                                      size: 24.0,
-                                    ),
-                                    Expanded(
-                                      child: Padding(
-                                        padding: EdgeInsetsDirectional.fromSTEB(
-                                            12.0, 0.0, 0.0, 0.0),
-                                        child: Text(
-                                          'Tour',
-                                          style: FlutterFlowTheme.of(context)
-                                              .bodyMedium
-                                              .override(
-                                                fontFamily: 'SF Pro Text',
-                                                color: () {
-                                                  if (_model
-                                                      .mouseRegionHovered2) {
-                                                    return FlutterFlowTheme.of(
-                                                            context)
-                                                        .primaryText;
-                                                  } else if (widget
-                                                          .navSelected ==
-                                                      2) {
-                                                    return Color(0xFFF5F5F7);
-                                                  } else {
-                                                    return FlutterFlowTheme.of(
-                                                            context)
-                                                        .primaryText;
-                                                  }
-                                                }(),
-                                                letterSpacing: 0.0,
-                                              ),
-                                        ),
+                            Padding(
+                              padding: EdgeInsetsDirectional.fromSTEB(
+                                  20.0, 0.0, 20.0, 0.0),
+                              child: FFButtonWidget(
+                                onPressed: () async {
+                                  context.pushNamed(
+                                    TourWidget.routeName,
+                                    extra: <String, dynamic>{
+                                      '__transition_info__': TransitionInfo(
+                                        hasTransition: true,
+                                        transitionType: PageTransitionType.fade,
+                                        duration: Duration(milliseconds: 3000),
                                       ),
-                                    ),
-                                  ],
+                                    },
+                                  );
+                                },
+                                text: 'Tour',
+                                icon: Icon(
+                                  Icons.map_rounded,
+                                  size: 30.0,
+                                ),
+                                options: FFButtonOptions(
+                                  width: double.infinity,
+                                  height: 40.0,
+                                  padding: EdgeInsetsDirectional.fromSTEB(
+                                      16.0, 0.0, 16.0, 0.0),
+                                  iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                      0.0, 0.0, 0.0, 0.0),
+                                  iconColor:
+                                      FlutterFlowTheme.of(context).sidenavIcon1,
+                                  color: Colors.transparent,
+                                  textStyle: FlutterFlowTheme.of(context)
+                                      .titleLarge
+                                      .override(
+                                        fontFamily: 'SF Pro Display',
+                                        color: FlutterFlowTheme.of(context)
+                                            .sidenavText1,
+                                        fontSize: 20.0,
+                                        letterSpacing: 0.0,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                  elevation: 0.0,
+                                  borderSide: BorderSide(
+                                    color: FlutterFlowTheme.of(context)
+                                        .sidenavIcon1,
+                                  ),
+                                  borderRadius: BorderRadius.circular(8.0),
+                                  hoverColor:
+                                      FlutterFlowTheme.of(context).sideBaralt1,
+                                  hoverBorderSide: BorderSide(
+                                    color: FlutterFlowTheme.of(context)
+                                        .sidebaralt2,
+                                  ),
+                                  hoverTextColor:
+                                      FlutterFlowTheme.of(context).sidebaralt2,
                                 ),
                               ),
                             ),
-                          ),
-                        ),
-                        onEnter: ((event) async {
-                          safeSetState(() => _model.mouseRegionHovered2 = true);
-                        }),
-                        onExit: ((event) async {
-                          safeSetState(
-                              () => _model.mouseRegionHovered2 = false);
-                        }),
-                      ),
-                      MouseRegion(
-                        opaque: false,
-                        cursor: SystemMouseCursors.click ?? MouseCursor.defer,
-                        child: Padding(
-                          padding: EdgeInsetsDirectional.fromSTEB(
-                              12.0, 0.0, 12.0, 0.0),
-                          child: InkWell(
-                            splashColor: Colors.transparent,
-                            focusColor: Colors.transparent,
-                            hoverColor: Colors.transparent,
-                            highlightColor: Colors.transparent,
-                            onTap: () async {
-                              context.goNamed(
-                                SettingsWidget.routeName,
-                                extra: <String, dynamic>{
-                                  '__transition_info__': TransitionInfo(
-                                    hasTransition: true,
-                                    transitionType: PageTransitionType.fade,
-                                    duration: Duration(milliseconds: 0),
-                                  ),
-                                },
-                              );
-                            },
-                            child: AnimatedContainer(
-                              duration: Duration(milliseconds: 200),
-                              curve: Curves.easeInOut,
-                              width: double.infinity,
-                              height: 44.0,
-                              decoration: BoxDecoration(
-                                color: () {
-                                  if (_model.mouseRegionHovered3) {
-                                    return FlutterFlowTheme.of(context)
-                                        .alternate;
-                                  } else if (widget.navSelected == 3) {
-                                    return FlutterFlowTheme.of(context)
-                                        .secondary;
-                                  } else {
-                                    return FlutterFlowTheme.of(context)
-                                        .primaryBackground;
-                                  }
-                                }(),
-                                borderRadius: BorderRadius.circular(12.0),
-                                shape: BoxShape.rectangle,
-                              ),
-                              child: Padding(
-                                padding: EdgeInsetsDirectional.fromSTEB(
-                                    8.0, 0.0, 8.0, 0.0),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.max,
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Icon(
-                                      Icons.settings_rounded,
-                                      color: () {
-                                        if (_model.mouseRegionHovered3) {
-                                          return FlutterFlowTheme.of(context)
-                                              .primaryText;
-                                        } else if (widget.navSelected == 3) {
-                                          return FlutterFlowTheme.of(context)
-                                              .primary;
-                                        } else {
-                                          return FlutterFlowTheme.of(context)
-                                              .primaryText;
-                                        }
-                                      }(),
-                                      size: 24.0,
-                                    ),
-                                    Expanded(
-                                      child: Padding(
-                                        padding: EdgeInsetsDirectional.fromSTEB(
-                                            12.0, 0.0, 0.0, 0.0),
-                                        child: Text(
-                                          'Settings',
-                                          style: FlutterFlowTheme.of(context)
-                                              .bodyMedium
-                                              .override(
-                                                fontFamily: 'SF Pro Text',
-                                                color: () {
-                                                  if (_model
-                                                      .mouseRegionHovered3) {
-                                                    return FlutterFlowTheme.of(
-                                                            context)
-                                                        .primaryText;
-                                                  } else if (widget
-                                                          .navSelected ==
-                                                      3) {
-                                                    return Color(0xFFF5F5F7);
-                                                  } else {
-                                                    return FlutterFlowTheme.of(
-                                                            context)
-                                                        .primaryText;
-                                                  }
-                                                }(),
-                                                letterSpacing: 0.0,
-                                              ),
-                                        ),
+                            Padding(
+                              padding: EdgeInsetsDirectional.fromSTEB(
+                                  20.0, 0.0, 20.0, 0.0),
+                              child: FFButtonWidget(
+                                onPressed: () async {
+                                  context.pushNamed(
+                                    ProfileWidget.routeName,
+                                    extra: <String, dynamic>{
+                                      '__transition_info__': TransitionInfo(
+                                        hasTransition: true,
+                                        transitionType: PageTransitionType.fade,
+                                        duration: Duration(milliseconds: 3000),
                                       ),
-                                    ),
-                                  ],
+                                    },
+                                  );
+                                },
+                                text: 'Profile',
+                                icon: Icon(
+                                  Icons.person,
+                                  size: 30.0,
+                                ),
+                                options: FFButtonOptions(
+                                  width: double.infinity,
+                                  height: 40.0,
+                                  padding: EdgeInsetsDirectional.fromSTEB(
+                                      16.0, 0.0, 16.0, 0.0),
+                                  iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                      0.0, 0.0, 0.0, 0.0),
+                                  iconColor:
+                                      FlutterFlowTheme.of(context).sidenavIcon1,
+                                  color: Colors.transparent,
+                                  textStyle: FlutterFlowTheme.of(context)
+                                      .titleLarge
+                                      .override(
+                                        fontFamily: 'SF Pro Display',
+                                        color: FlutterFlowTheme.of(context)
+                                            .sidenavText1,
+                                        fontSize: 20.0,
+                                        letterSpacing: 0.0,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                  elevation: 0.0,
+                                  borderSide: BorderSide(
+                                    color: FlutterFlowTheme.of(context)
+                                        .sidenavIcon1,
+                                  ),
+                                  borderRadius: BorderRadius.circular(8.0),
+                                  hoverColor:
+                                      FlutterFlowTheme.of(context).sideBaralt1,
+                                  hoverBorderSide: BorderSide(
+                                    color: FlutterFlowTheme.of(context)
+                                        .sidebaralt2,
+                                  ),
+                                  hoverTextColor:
+                                      FlutterFlowTheme.of(context).sidebaralt2,
                                 ),
                               ),
                             ),
-                          ),
-                        ),
-                        onEnter: ((event) async {
-                          safeSetState(() => _model.mouseRegionHovered3 = true);
-                        }),
-                        onExit: ((event) async {
-                          safeSetState(
-                              () => _model.mouseRegionHovered3 = false);
-                        }),
-                      ),
-                      MouseRegion(
-                        opaque: false,
-                        cursor: SystemMouseCursors.click ?? MouseCursor.defer,
-                        child: Padding(
-                          padding: EdgeInsetsDirectional.fromSTEB(
-                              12.0, 0.0, 12.0, 0.0),
-                          child: InkWell(
-                            splashColor: Colors.transparent,
-                            focusColor: Colors.transparent,
-                            hoverColor: Colors.transparent,
-                            highlightColor: Colors.transparent,
-                            onTap: () async {
-                              context.goNamed(
-                                InformationCenterWidget.routeName,
-                                extra: <String, dynamic>{
-                                  '__transition_info__': TransitionInfo(
-                                    hasTransition: true,
-                                    transitionType: PageTransitionType.fade,
-                                  ),
-                                },
-                              );
-                            },
-                            child: AnimatedContainer(
-                              duration: Duration(milliseconds: 200),
-                              curve: Curves.easeInOut,
-                              width: double.infinity,
-                              height: 44.0,
-                              decoration: BoxDecoration(
-                                color: () {
-                                  if (_model.mouseRegionHovered4) {
-                                    return FlutterFlowTheme.of(context)
-                                        .alternate;
-                                  } else if (widget.navSelected == 4) {
-                                    return FlutterFlowTheme.of(context)
-                                        .secondary;
-                                  } else {
-                                    return FlutterFlowTheme.of(context)
-                                        .primaryBackground;
-                                  }
-                                }(),
-                                borderRadius: BorderRadius.circular(12.0),
-                                shape: BoxShape.rectangle,
-                              ),
-                              child: Padding(
-                                padding: EdgeInsetsDirectional.fromSTEB(
-                                    8.0, 0.0, 8.0, 0.0),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.max,
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Icon(
-                                      Icons.info_rounded,
-                                      color: () {
-                                        if (_model.mouseRegionHovered4) {
-                                          return FlutterFlowTheme.of(context)
-                                              .primaryText;
-                                        } else if (widget.navSelected == 4) {
-                                          return FlutterFlowTheme.of(context)
-                                              .primary;
-                                        } else {
-                                          return FlutterFlowTheme.of(context)
-                                              .primaryText;
-                                        }
-                                      }(),
-                                      size: 24.0,
-                                    ),
-                                    Expanded(
-                                      child: Padding(
-                                        padding: EdgeInsetsDirectional.fromSTEB(
-                                            12.0, 0.0, 0.0, 0.0),
-                                        child: Text(
-                                          'Information Center',
-                                          style: FlutterFlowTheme.of(context)
-                                              .bodyMedium
-                                              .override(
-                                                fontFamily: 'SF Pro Text',
-                                                color: () {
-                                                  if (_model
-                                                      .mouseRegionHovered4) {
-                                                    return FlutterFlowTheme.of(
-                                                            context)
-                                                        .primaryText;
-                                                  } else if (widget
-                                                          .navSelected ==
-                                                      4) {
-                                                    return Color(0xFFF5F5F7);
-                                                  } else {
-                                                    return FlutterFlowTheme.of(
-                                                            context)
-                                                        .primaryText;
-                                                  }
-                                                }(),
-                                                letterSpacing: 0.0,
-                                              ),
-                                        ),
+                            Padding(
+                              padding: EdgeInsetsDirectional.fromSTEB(
+                                  20.0, 0.0, 20.0, 0.0),
+                              child: FFButtonWidget(
+                                onPressed: () async {
+                                  context.pushNamed(
+                                    InformationCenterWidget.routeName,
+                                    extra: <String, dynamic>{
+                                      '__transition_info__': TransitionInfo(
+                                        hasTransition: true,
+                                        transitionType: PageTransitionType.fade,
+                                        duration: Duration(milliseconds: 3000),
                                       ),
-                                    ),
-                                  ],
+                                    },
+                                  );
+                                },
+                                text: 'Information Center',
+                                icon: Icon(
+                                  Icons.info_rounded,
+                                  size: 30.0,
+                                ),
+                                options: FFButtonOptions(
+                                  width: double.infinity,
+                                  height: 40.0,
+                                  padding: EdgeInsetsDirectional.fromSTEB(
+                                      16.0, 0.0, 16.0, 0.0),
+                                  iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                      0.0, 0.0, 0.0, 0.0),
+                                  iconColor:
+                                      FlutterFlowTheme.of(context).sidenavIcon1,
+                                  color: Colors.transparent,
+                                  textStyle: FlutterFlowTheme.of(context)
+                                      .titleLarge
+                                      .override(
+                                        fontFamily: 'SF Pro Display',
+                                        color: FlutterFlowTheme.of(context)
+                                            .sidenavText1,
+                                        fontSize: 20.0,
+                                        letterSpacing: 0.0,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                  elevation: 0.0,
+                                  borderSide: BorderSide(
+                                    color: FlutterFlowTheme.of(context)
+                                        .sidenavIcon1,
+                                  ),
+                                  borderRadius: BorderRadius.circular(8.0),
+                                  hoverColor:
+                                      FlutterFlowTheme.of(context).sideBaralt1,
+                                  hoverBorderSide: BorderSide(
+                                    color: FlutterFlowTheme.of(context)
+                                        .sidebaralt2,
+                                  ),
+                                  hoverTextColor:
+                                      FlutterFlowTheme.of(context).sidebaralt2,
                                 ),
                               ),
                             ),
-                          ),
+                          ].divide(SizedBox(height: 12.0)),
                         ),
-                        onEnter: ((event) async {
-                          safeSetState(() => _model.mouseRegionHovered4 = true);
-                        }),
-                        onExit: ((event) async {
-                          safeSetState(
-                              () => _model.mouseRegionHovered4 = false);
-                        }),
                       ),
-                    ].divide(SizedBox(height: 12.0)),
+                    ],
                   ),
                 ),
-                Align(
-                  alignment: AlignmentDirectional(0.0, -1.0),
-                  child: Padding(
-                    padding:
-                        EdgeInsetsDirectional.fromSTEB(0.0, 8.0, 0.0, 16.0),
-                    child: Container(
-                      width: 250.0,
-                      height: 50.0,
-                      decoration: BoxDecoration(
-                        color: FlutterFlowTheme.of(context).primaryBackground,
-                        borderRadius: BorderRadius.circular(12.0),
-                        border: Border.all(
-                          color: FlutterFlowTheme.of(context).alternate,
-                          width: 1.0,
-                        ),
+                Divider(
+                  height: 12.0,
+                  thickness: 2.0,
+                  color: FlutterFlowTheme.of(context).sidenavIcon1,
+                ),
+                Material(
+                  color: Colors.transparent,
+                  child: SwitchListTile.adaptive(
+                    value: _model.lightDarkModeSwitchValue ??=
+                        (Theme.of(context).brightness == Brightness.dark) ==
+                            true,
+                    onChanged: (newValue) async {
+                      safeSetState(
+                          () => _model.lightDarkModeSwitchValue = newValue);
+                      if (newValue) {
+                        setDarkModeSetting(context, ThemeMode.dark);
+                      }
+                    },
+                    title: Text(
+                      valueOrDefault<String>(
+                        Theme.of(context).brightness == Brightness.dark
+                            ? 'Switch to Light Mode'
+                            : 'Switch to Dark Mode',
+                        '[Dark/Light Mode Setting]',
                       ),
-                      child: Padding(
-                        padding: EdgeInsets.all(4.0),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.max,
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            Expanded(
-                              child: InkWell(
-                                splashColor: Colors.transparent,
-                                focusColor: Colors.transparent,
-                                hoverColor: Colors.transparent,
-                                highlightColor: Colors.transparent,
-                                onTap: () async {
-                                  setDarkModeSetting(context, ThemeMode.light);
-                                },
-                                child: Container(
-                                  width: 115.0,
-                                  height: 100.0,
-                                  decoration: BoxDecoration(
-                                    color: Theme.of(context).brightness ==
-                                            Brightness.light
-                                        ? FlutterFlowTheme.of(context)
-                                            .secondaryBackground
-                                        : FlutterFlowTheme.of(context)
-                                            .primaryBackground,
-                                    borderRadius: BorderRadius.circular(10.0),
-                                    border: Border.all(
-                                      color: valueOrDefault<Color>(
-                                        Theme.of(context).brightness ==
-                                                Brightness.light
-                                            ? FlutterFlowTheme.of(context)
-                                                .alternate
-                                            : FlutterFlowTheme.of(context)
-                                                .primaryBackground,
-                                        FlutterFlowTheme.of(context).alternate,
-                                      ),
-                                      width: 1.0,
-                                    ),
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.max,
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Icon(
-                                        Icons.wb_sunny_rounded,
-                                        color: Theme.of(context).brightness ==
-                                                Brightness.light
-                                            ? FlutterFlowTheme.of(context)
-                                                .primaryText
-                                            : FlutterFlowTheme.of(context)
-                                                .secondaryText,
-                                        size: 16.0,
-                                      ),
-                                      Padding(
-                                        padding: EdgeInsetsDirectional.fromSTEB(
-                                            4.0, 0.0, 0.0, 0.0),
-                                        child: Text(
-                                          'Light Mode',
-                                          style: FlutterFlowTheme.of(context)
-                                              .bodyMedium
-                                              .override(
-                                                fontFamily: 'SF Pro Text',
-                                                color: Theme.of(context)
-                                                            .brightness ==
-                                                        Brightness.light
-                                                    ? FlutterFlowTheme.of(
-                                                            context)
-                                                        .primaryText
-                                                    : FlutterFlowTheme.of(
-                                                            context)
-                                                        .secondaryText,
-                                                letterSpacing: 0.0,
-                                              ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Expanded(
-                              child: InkWell(
-                                splashColor: Colors.transparent,
-                                focusColor: Colors.transparent,
-                                hoverColor: Colors.transparent,
-                                highlightColor: Colors.transparent,
-                                onTap: () async {
-                                  setDarkModeSetting(context, ThemeMode.dark);
-                                },
-                                child: Container(
-                                  width: 115.0,
-                                  height: 100.0,
-                                  decoration: BoxDecoration(
-                                    color: Theme.of(context).brightness ==
-                                            Brightness.dark
-                                        ? FlutterFlowTheme.of(context)
-                                            .secondaryBackground
-                                        : FlutterFlowTheme.of(context)
-                                            .primaryBackground,
-                                    borderRadius: BorderRadius.circular(10.0),
-                                    border: Border.all(
-                                      color: valueOrDefault<Color>(
-                                        Theme.of(context).brightness ==
-                                                Brightness.dark
-                                            ? FlutterFlowTheme.of(context)
-                                                .alternate
-                                            : FlutterFlowTheme.of(context)
-                                                .primaryBackground,
-                                        FlutterFlowTheme.of(context)
-                                            .primaryBackground,
-                                      ),
-                                      width: 1.0,
-                                    ),
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.max,
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Icon(
-                                        Icons.nightlight_round,
-                                        color: Theme.of(context).brightness ==
-                                                Brightness.dark
-                                            ? FlutterFlowTheme.of(context)
-                                                .primaryText
-                                            : FlutterFlowTheme.of(context)
-                                                .secondaryText,
-                                        size: 16.0,
-                                      ),
-                                      Padding(
-                                        padding: EdgeInsetsDirectional.fromSTEB(
-                                            4.0, 0.0, 0.0, 0.0),
-                                        child: Text(
-                                          'Dark Mode',
-                                          style: FlutterFlowTheme.of(context)
-                                              .bodyMedium
-                                              .override(
-                                                fontFamily: 'SF Pro Text',
-                                                color: Theme.of(context)
-                                                            .brightness ==
-                                                        Brightness.dark
-                                                    ? FlutterFlowTheme.of(
-                                                            context)
-                                                        .primaryText
-                                                    : FlutterFlowTheme.of(
-                                                            context)
-                                                        .secondaryText,
-                                                letterSpacing: 0.0,
-                                              ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+                      style: FlutterFlowTheme.of(context).titleLarge.override(
+                            fontFamily: 'SF Pro Display',
+                            color: FlutterFlowTheme.of(context).sidenavText1,
+                            letterSpacing: 0.0,
+                            fontWeight: FontWeight.bold,
+                          ),
+                    ),
+                    tileColor: FlutterFlowTheme.of(context).sidebarBG1,
+                    activeColor: FlutterFlowTheme.of(context).sideBaralt1,
+                    dense: false,
+                    controlAffinity: ListTileControlAffinity.trailing,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(24.0),
                     ),
                   ),
                 ),
                 Divider(
                   height: 12.0,
                   thickness: 2.0,
-                  color: FlutterFlowTheme.of(context).alternate,
+                  color: FlutterFlowTheme.of(context).sidenavIcon1,
                 ),
                 Padding(
-                  padding:
-                      EdgeInsetsDirectional.fromSTEB(16.0, 12.0, 16.0, 0.0),
+                  padding: EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
                   child: Row(
                     mainAxisSize: MainAxisSize.max,
                     mainAxisAlignment: MainAxisAlignment.end,
@@ -930,22 +631,23 @@ class _SidenavWidgetState extends State<SidenavWidget> {
                               'You may lose unsaved changes. Are you sure you want to log out?';
                           FFAppState().confirmationTitle = 'Log Out Now?';
                           FFAppState().confirmationAccept = 'Log Out';
-                          FFAppState().confirmationColor =
-                              FlutterFlowTheme.of(context).error;
-                          FFAppState().confirmationTXTColor = Colors.white;
-                          FFAppState().confirmationColor2 = Color(0xFFFDE8E8);
                           FFAppState().confirmationToggle = true;
                           FFAppState().confirmationAction = 'logout';
                           FFAppState().update(() {});
                         },
-                        child: Icon(
-                          Icons.logout_rounded,
+                        child: FaIcon(
+                          FontAwesomeIcons.signOutAlt,
                           color: FlutterFlowTheme.of(context).error,
-                          size: 24.0,
+                          size: 30.0,
                         ),
                       ),
                     ],
                   ),
+                ),
+                Divider(
+                  height: 12.0,
+                  thickness: 2.0,
+                  color: FlutterFlowTheme.of(context).sidenavIcon1,
                 ),
               ],
             ),

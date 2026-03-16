@@ -106,19 +106,29 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: ForgotPasswordWidget.routeName,
           path: ForgotPasswordWidget.routePath,
-          builder: (context, params) => ForgotPasswordWidget(),
+          builder: (context, params) => ForgotPasswordWidget(
+            linkStatus: params.getParam(
+              'linkStatus',
+              ParamType.bool,
+            ),
+          ),
         ),
         FFRoute(
           name: TourWidget.routeName,
           path: TourWidget.routePath,
           requireAuth: true,
-          builder: (context, params) => TourWidget(),
+          builder: (context, params) => TourWidget(
+            switchmode: params.getParam(
+              'switchmode',
+              ParamType.bool,
+            ),
+          ),
         ),
         FFRoute(
-          name: SettingsWidget.routeName,
-          path: SettingsWidget.routePath,
+          name: ProfileWidget.routeName,
+          path: ProfileWidget.routePath,
           requireAuth: true,
-          builder: (context, params) => SettingsWidget(),
+          builder: (context, params) => ProfileWidget(),
         ),
         FFRoute(
           name: InformationCenterWidget.routeName,
@@ -130,6 +140,12 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: ReportProblemWidget.routeName,
           path: ReportProblemWidget.routePath,
           builder: (context, params) => ReportProblemWidget(),
+        ),
+        FFRoute(
+          name: AdminHomeWidget.routeName,
+          path: AdminHomeWidget.routePath,
+          requireAuth: true,
+          builder: (context, params) => AdminHomeWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

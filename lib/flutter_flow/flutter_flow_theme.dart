@@ -56,10 +56,21 @@ abstract class FlutterFlowTheme {
   late Color error;
   late Color info;
 
-  late Color tertiaryText;
+  late Color infobg;
   late Color containerOverlay;
   late Color disable;
   late Color darkPrimary;
+  late Color shadow1;
+  late Color sidenavText1;
+  late Color sidenavIcon1;
+  late Color sidebarBG1;
+  late Color sideBaralt1;
+  late Color reportsendcolor;
+  late Color reportsubmithoverbtn;
+  late Color infobgshadow;
+  late Color darkSecondary;
+  late Color sidebaralt2;
+  late Color contentOverlay2;
 
   @Deprecated('Use displaySmallFamily instead')
   String get title1Family => displaySmallFamily;
@@ -151,23 +162,34 @@ class LightModeTheme extends FlutterFlowTheme {
   late Color secondary = const Color(0xFF090A9F);
   late Color tertiary = const Color(0xFFF6A700);
   late Color alternate = const Color(0xFFF5F5F7);
-  late Color primaryText = const Color(0xFF1D1D1F);
+  late Color primaryText = const Color(0xFF000000);
   late Color secondaryText = const Color(0xFF3A3A3C);
-  late Color primaryBackground = const Color(0xFFFFFFFF);
+  late Color primaryBackground = const Color(0xFFF5EEDC);
   late Color secondaryBackground = const Color(0xFFF5F5F7);
   late Color accent1 = const Color(0xFF090A9F);
   late Color accent2 = const Color(0x4D39D2C0);
   late Color accent3 = const Color(0x4DEE8B60);
-  late Color accent4 = const Color(0xCCFFFFFF);
+  late Color accent4 = const Color(0xFFCDCDCD);
   late Color success = const Color(0xFF34C759);
   late Color warning = const Color(0xFFFF9500);
   late Color error = const Color(0xFFFF3B30);
   late Color info = const Color(0xFF007AFF);
 
-  late Color tertiaryText = const Color(0xFFF5F5F7);
+  late Color infobg = const Color(0xFFF5EEDC);
   late Color containerOverlay = const Color(0xABFFFFFF);
   late Color disable = const Color(0x67090A9F);
   late Color darkPrimary = const Color(0xFF865C02);
+  late Color shadow1 = const Color(0xB23A3A3C);
+  late Color sidenavText1 = const Color(0xFF030326);
+  late Color sidenavIcon1 = const Color(0xFF030326);
+  late Color sidebarBG1 = const Color(0xFFF5EEDC);
+  late Color sideBaralt1 = const Color(0xFF030326);
+  late Color reportsendcolor = const Color(0xFF030326);
+  late Color reportsubmithoverbtn = const Color(0x67090A9F);
+  late Color infobgshadow = const Color(0x4B000000);
+  late Color darkSecondary = const Color(0xFF030326);
+  late Color sidebaralt2 = const Color(0xFFDDA853);
+  late Color contentOverlay2 = const Color(0x4DFFFFFF);
 }
 
 abstract class Typography {
@@ -354,14 +376,14 @@ class DarkModeTheme extends FlutterFlowTheme {
   Color get tertiaryColor => tertiary;
 
   late Color primary = const Color(0xFFF5B942);
-  late Color secondary = const Color(0xFF2F3CFF);
+  late Color secondary = const Color(0xFF2021FF);
   late Color tertiary = const Color(0xFFFFC83D);
   late Color alternate = const Color(0xFF1C1C1E);
   late Color primaryText = const Color(0xFFF5F5F7);
   late Color secondaryText = const Color(0xFFD1D1D6);
-  late Color primaryBackground = const Color(0xFF000000);
-  late Color secondaryBackground = const Color(0xFF1C1C1E);
-  late Color accent1 = const Color(0xFF5C6CFF);
+  late Color primaryBackground = const Color(0xFF171717);
+  late Color secondaryBackground = const Color(0xFF1D1D1F);
+  late Color accent1 = const Color(0xFF1D32FF);
   late Color accent2 = const Color(0x4D39D2C0);
   late Color accent3 = const Color(0x4DEE8B60);
   late Color accent4 = const Color(0xB2262D34);
@@ -370,10 +392,21 @@ class DarkModeTheme extends FlutterFlowTheme {
   late Color error = const Color(0xFFFF453A);
   late Color info = const Color(0xFF0A84FF);
 
-  late Color tertiaryText = const Color(0xFF1D1D1F);
+  late Color infobg = const Color(0xB2262D34);
   late Color containerOverlay = const Color(0xAA000000);
   late Color disable = const Color(0x59090A9F);
   late Color darkPrimary = const Color(0xFFBD7F00);
+  late Color shadow1 = const Color(0x80FFC83D);
+  late Color sidenavText1 = const Color(0xFFDDA853);
+  late Color sidenavIcon1 = const Color(0xFFDDA853);
+  late Color sidebarBG1 = const Color(0xFF030326);
+  late Color sideBaralt1 = const Color(0xFFDDA853);
+  late Color reportsendcolor = const Color(0xFFDDA853);
+  late Color reportsubmithoverbtn = const Color(0xFF1313FE);
+  late Color infobgshadow = const Color(0x411313FE);
+  late Color darkSecondary = const Color(0xFF1313FE);
+  late Color sidebaralt2 = const Color(0xFF030326);
+  late Color contentOverlay2 = const Color(0x4D000000);
 }
 
 extension TextStyleHelper on TextStyle {

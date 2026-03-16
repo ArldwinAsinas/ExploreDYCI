@@ -67,7 +67,7 @@ class _ConfirmationWidgetState extends State<ConfirmationWidget> {
                             : 250.0,
                   ),
                   decoration: BoxDecoration(
-                    color: FlutterFlowTheme.of(context).secondaryBackground,
+                    color: FlutterFlowTheme.of(context).primaryBackground,
                     boxShadow: [
                       BoxShadow(
                         blurRadius: 12.0,
@@ -91,18 +91,10 @@ class _ConfirmationWidgetState extends State<ConfirmationWidget> {
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Container(
-                              width: 60.0,
-                              height: 60.0,
-                              decoration: BoxDecoration(
-                                color: FFAppState().confirmationColor2,
-                                borderRadius: BorderRadius.circular(30.0),
-                              ),
-                              child: Icon(
-                                Icons.warning_rounded,
-                                color: FFAppState().confirmationColor,
-                                size: 32.0,
-                              ),
+                            Icon(
+                              Icons.warning_rounded,
+                              color: FFAppState().confirmationColor,
+                              size: 50.0,
                             ),
                             Text(
                               FFAppState().confirmationTitle,
@@ -111,118 +103,134 @@ class _ConfirmationWidgetState extends State<ConfirmationWidget> {
                                   .headlineSmall
                                   .override(
                                     fontFamily: 'SF Pro Display',
+                                    color: FlutterFlowTheme.of(context)
+                                        .primaryText,
                                     letterSpacing: 0.0,
+                                    fontWeight: FontWeight.bold,
                                   ),
                             ),
                             Text(
                               FFAppState().confirmationMSG,
                               textAlign: TextAlign.center,
                               style: FlutterFlowTheme.of(context)
-                                  .bodyMedium
+                                  .titleSmall
                                   .override(
-                                    fontFamily: 'SF Pro Text',
-                                    color: FlutterFlowTheme.of(context)
-                                        .secondaryText,
+                                    fontFamily: 'SF Pro Display',
                                     letterSpacing: 0.0,
+                                    fontWeight: FontWeight.w600,
                                   ),
                             ),
                           ].divide(SizedBox(height: 12.0)),
                         ),
-                        Row(
-                          mainAxisSize: MainAxisSize.max,
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            FFButtonWidget(
-                              onPressed: () async {
-                                FFAppState().confirmationToggle = false;
-                                FFAppState().confirmationTitle =
-                                    'confirmation title';
-                                FFAppState().confirmationAccept = 'Confirm';
-                                FFAppState().confirmationColor =
-                                    Colors.transparent;
-                                FFAppState().confirmationTXTColor =
-                                    Colors.transparent;
-                                FFAppState().confirmationColor2 =
-                                    Colors.transparent;
-                                FFAppState().confirmationAction = '';
-                                FFAppState().confirmationDeny = 'Cancel';
-                                FFAppState().confirmationMSG =
-                                    'confirmation message';
-                                FFAppState().update(() {});
-                              },
-                              text: FFAppState().confirmationDeny,
-                              options: FFButtonOptions(
-                                width: 120.0,
-                                height: 44.0,
-                                padding: EdgeInsets.all(8.0),
-                                iconPadding: EdgeInsetsDirectional.fromSTEB(
-                                    0.0, 0.0, 0.0, 0.0),
-                                color: FlutterFlowTheme.of(context)
-                                    .secondaryBackground,
-                                textStyle: FlutterFlowTheme.of(context)
-                                    .titleSmall
-                                    .override(
-                                      fontFamily: 'SF Pro Display',
-                                      letterSpacing: 0.0,
-                                    ),
-                                elevation: 0.0,
-                                borderSide: BorderSide(
-                                  color: FlutterFlowTheme.of(context).alternate,
-                                  width: 1.0,
+                        Flexible(
+                          child: Row(
+                            mainAxisSize: MainAxisSize.max,
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Flexible(
+                                child: FFButtonWidget(
+                                  onPressed: () async {
+                                    Function() _navigate = () {};
+                                    if (FFAppState().confirmationAction ==
+                                        'logout') {
+                                      GoRouter.of(context).prepareAuthEvent();
+                                      await authManager.signOut();
+                                      GoRouter.of(context)
+                                          .clearRedirectLocation();
+
+                                      _navigate = () => context.goNamedAuth(
+                                          LoginWidget.routeName,
+                                          context.mounted);
+                                      FFAppState().confirmationToggle = false;
+                                      FFAppState().confirmationTitle =
+                                          'confirmation title';
+                                      FFAppState().confirmationAccept =
+                                          'Confirm';
+                                      FFAppState().confirmationColor =
+                                          Colors.transparent;
+                                      FFAppState().confirmationTXTColor =
+                                          Colors.transparent;
+                                      FFAppState().confirmationColor2 =
+                                          Colors.transparent;
+                                      FFAppState().confirmationAction = '';
+                                      FFAppState().confirmationDeny = 'Cancel';
+                                      FFAppState().confirmationMSG =
+                                          'confirmation message';
+                                      FFAppState().update(() {});
+                                    }
+
+                                    _navigate();
+                                  },
+                                  text: FFAppState().confirmationAccept,
+                                  options: FFButtonOptions(
+                                    width: 120.0,
+                                    height: 44.0,
+                                    padding: EdgeInsets.all(8.0),
+                                    iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                        0.0, 0.0, 0.0, 0.0),
+                                    color: FFAppState().confirmationColor,
+                                    textStyle: FlutterFlowTheme.of(context)
+                                        .titleSmall
+                                        .override(
+                                          fontFamily: 'SF Pro Display',
+                                          color: FlutterFlowTheme.of(context)
+                                              .primaryText,
+                                          letterSpacing: 0.0,
+                                          fontWeight: FontWeight.w800,
+                                        ),
+                                    elevation: 0.0,
+                                    borderRadius: BorderRadius.circular(8.0),
+                                  ),
                                 ),
-                                borderRadius: BorderRadius.circular(8.0),
                               ),
-                            ),
-                            FFButtonWidget(
-                              onPressed: () async {
-                                Function() _navigate = () {};
-                                if (FFAppState().confirmationAction ==
-                                    'logout') {
-                                  GoRouter.of(context).prepareAuthEvent();
-                                  await authManager.signOut();
-                                  GoRouter.of(context).clearRedirectLocation();
-
-                                  _navigate = () => context.goNamedAuth(
-                                      LoginWidget.routeName, context.mounted);
-                                  FFAppState().confirmationToggle = false;
-                                  FFAppState().confirmationTitle =
-                                      'confirmation title';
-                                  FFAppState().confirmationAccept = 'Confirm';
-                                  FFAppState().confirmationColor =
-                                      Colors.transparent;
-                                  FFAppState().confirmationTXTColor =
-                                      Colors.transparent;
-                                  FFAppState().confirmationColor2 =
-                                      Colors.transparent;
-                                  FFAppState().confirmationAction = '';
-                                  FFAppState().confirmationDeny = 'Cancel';
-                                  FFAppState().confirmationMSG =
-                                      'confirmation message';
-                                  FFAppState().update(() {});
-                                }
-
-                                _navigate();
-                              },
-                              text: FFAppState().confirmationAccept,
-                              options: FFButtonOptions(
-                                width: 120.0,
-                                height: 44.0,
-                                padding: EdgeInsets.all(8.0),
-                                iconPadding: EdgeInsetsDirectional.fromSTEB(
-                                    0.0, 0.0, 0.0, 0.0),
-                                color: FFAppState().confirmationColor,
-                                textStyle: FlutterFlowTheme.of(context)
-                                    .titleSmall
-                                    .override(
-                                      fontFamily: 'SF Pro Display',
-                                      color: FFAppState().confirmationTXTColor,
-                                      letterSpacing: 0.0,
+                              Flexible(
+                                child: FFButtonWidget(
+                                  onPressed: () async {
+                                    FFAppState().confirmationToggle = false;
+                                    FFAppState().confirmationTitle =
+                                        'confirmation title';
+                                    FFAppState().confirmationAccept = 'Confirm';
+                                    FFAppState().confirmationColor =
+                                        Colors.transparent;
+                                    FFAppState().confirmationTXTColor =
+                                        Colors.transparent;
+                                    FFAppState().confirmationColor2 =
+                                        Colors.transparent;
+                                    FFAppState().confirmationAction = '';
+                                    FFAppState().confirmationDeny = 'Cancel';
+                                    FFAppState().confirmationMSG =
+                                        'confirmation message';
+                                    FFAppState().update(() {});
+                                  },
+                                  text: FFAppState().confirmationDeny,
+                                  options: FFButtonOptions(
+                                    width: 160.0,
+                                    height: 44.0,
+                                    padding: EdgeInsets.all(8.0),
+                                    iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                        0.0, 0.0, 0.0, 0.0),
+                                    color: FFAppState().confirmationColor,
+                                    textStyle: FlutterFlowTheme.of(context)
+                                        .titleSmall
+                                        .override(
+                                          fontFamily: 'SF Pro Display',
+                                          color:
+                                              FFAppState().confirmationTXTColor,
+                                          letterSpacing: 0.0,
+                                          fontWeight: FontWeight.w800,
+                                        ),
+                                    elevation: 0.0,
+                                    borderSide: BorderSide(
+                                      color: FlutterFlowTheme.of(context)
+                                          .alternate,
+                                      width: 1.0,
                                     ),
-                                elevation: 0.0,
-                                borderRadius: BorderRadius.circular(8.0),
+                                    borderRadius: BorderRadius.circular(8.0),
+                                  ),
+                                ),
                               ),
-                            ),
-                          ].divide(SizedBox(width: 12.0)),
+                            ].divide(SizedBox(width: 12.0)),
+                          ),
                         ),
                       ].divide(SizedBox(height: 20.0)),
                     ),
@@ -230,9 +238,6 @@ class _ConfirmationWidgetState extends State<ConfirmationWidget> {
                 ),
               ),
             ),
-          ),
-          Stack(
-            children: [],
           ),
         ],
       ),
